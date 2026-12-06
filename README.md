@@ -2,7 +2,7 @@
 
 [![Packagist](https://img.shields.io/packagist/v/bulksmsiraq/php-sdk.svg)](https://packagist.org/packages/bulksmsiraq/php-sdk)
 
-> **Moving from `akamomer/bulksmsiraq-sdk-v5`?** Same code, new name: run `composer remove akamomer/bulksmsiraq-sdk-v5 && composer require bulksmsiraq/php-sdk`. The PHP namespace (`BulkSMSIraq\\`) is unchanged.
+> **Moving from `akamomer/bulksmsiraq-sdk-v5`?** Same code, new name: run `composer remove akamomer/bulksmsiraq-sdk-v5 && composer require bulksmsiraq/php-sdk`. The PHP namespace (`BulkSMSIraq`) is unchanged.
 
 Official PHP SDK for the [Bulk SMS Iraq](https://bulksmsiraq.com/) OTP and SMS API. Send verification codes on **WhatsApp, Telegram and SMS** to every Iraqi network (**Zain, Asiacell, Korek**) with **automatic fallback**, verify them, and send SMS and WhatsApp templates.
 
