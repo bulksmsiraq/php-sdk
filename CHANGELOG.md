@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.1.1 (2026-12-06)
+- Package moved to the Bulk SMS Iraq organization: **`composer require bulksmsiraq/php-sdk`** (was `akamomer/bulksmsiraq-sdk-v5`). Code and namespace unchanged.
+
 ## v1.1.0 (2026-12-06)
 - API errors (wrong number, rate limits, low balance…) are now **returned** as `['status' => 'failed', 'error' => ['code' => …]]` instead of throwing. Only network failures throw `GuzzleException`.
 - `verifyOtp()`: expiry is always enforced (it already was by the API). New 5th argument `$disableExpiry` sends `expire: "no"` if you handle expiry yourself. Existing calls work unchanged.
