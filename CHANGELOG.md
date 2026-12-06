@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.2.0 (2026-12-06)
+- Default API address is now **https://api.bulksmsiraq.com/api/v5/**. The previous address `https://gateway.standingtech.com/api/v5/` still works (`BulkSmsIraqApiClient::LEGACY_BASE_URI`).
+
 ## v1.1.1 (2026-12-06)
 - Package moved to the Bulk SMS Iraq organization: **`composer require bulksmsiraq/php-sdk`** (was `akamomer/bulksmsiraq-sdk-v5`). Code and namespace unchanged.
 

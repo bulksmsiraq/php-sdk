@@ -60,6 +60,8 @@ if ($check['status'] === 'success') {
 | `sendSms($phone, $sender, $text)` | SMS under your registered Sender ID, any language |
 | `sendWhatsAppTemplate($phone, $sender, '(template)(param1)(param2)', $lang)` | Approved WhatsApp template (`en`/`ar`) |
 
+**API address:** `https://api.bulksmsiraq.com/api/v5/` (default since v1.2.0). The previous address `gateway.standingtech.com` keeps working; pass it as the 2nd constructor argument if you need it.
+
 Every method returns the decoded JSON: `['status' => 'success', ...]` or `['status' => 'failed', 'error' => ['code' => '1907', 'message' => '...']]`. API errors are returned, never thrown; only network failures throw `GuzzleHttp\Exception\GuzzleException`.
 
 ## Good to know

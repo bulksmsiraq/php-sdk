@@ -24,7 +24,13 @@ class BulkSmsIraqApiClient
      * Default API base URL.
      * @var string
      */
-    public const BASE_URI = 'https://gateway.standingtech.com/api/v5/';
+    public const BASE_URI = 'https://api.bulksmsiraq.com/api/v5/';
+
+    /**
+     * Previous API address. Still supported for existing integrations.
+     * @var string
+     */
+    public const LEGACY_BASE_URI = 'https://gateway.standingtech.com/api/v5/';
 
     /**
      * The Guzzle HTTP client instance.
