@@ -1,0 +1,11 @@
+# Changelog
+
+## v1.1.0 (2026-12-06)
+- API errors (wrong number, rate limits, low balance…) are now **returned** as `['status' => 'failed', 'error' => ['code' => …]]` instead of throwing. Only network failures throw `GuzzleException`.
+- `verifyOtp()`: expiry is always enforced (it already was by the API). New 5th argument `$disableExpiry` sends `expire: "no"` if you handle expiry yourself. Existing calls work unchanged.
+- `sendWhatsAppTemplate()`: new optional `$lang` argument (`en` / `ar`).
+- Constructor: optional base URL and timeout (default 20 s). No more requests that can hang forever.
+- Docs: language notes (WhatsApp codes in English/Arabic only; Kurdish and Persian on SMS), code expiry (WhatsApp 3 min, SMS 30 min), links to bulksmsiraq.com.
+
+## v1.0.1
+- First public version.

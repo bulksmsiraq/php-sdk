@@ -1,20 +1,29 @@
 {
     "name": "akamomer/bulksmsiraq-sdk-v5",
-    "description": "PHP SDK for Bulk SMS Iraq V5 API.",
+    "description": "PHP SDK for the Bulk SMS Iraq OTP and SMS API (v5): WhatsApp, Telegram and SMS verification codes in Iraq with automatic fallback.",
     "type": "library",
     "license": "MIT",
+    "homepage": "https://bulksmsiraq.com/docs/",
+    "keywords": ["otp", "iraq", "sms", "whatsapp", "telegram", "2fa", "verification", "bulk sms", "kurdistan", "sms gateway"],
     "authors": [
         {
             "name": "BulkSMSIraq",
-            "email": "info@bulksmsiraq.com"
+            "email": "info@bulksmsiraq.com",
+            "homepage": "https://bulksmsiraq.com/"
         }
     ],
+    "support": {
+        "docs": "https://bulksmsiraq.com/docs/",
+        "issues": "https://github.com/akamomer/BulkSMSIraqV5-PHP-SDK/issues",
+        "source": "https://github.com/akamomer/BulkSMSIraqV5-PHP-SDK"
+    },
     "autoload": {
         "psr-4": {
             "BulkSMSIraq\\": "src/"
         }
     },
     "require": {
+        "php": ">=7.4",
         "guzzlehttp/guzzle": "^7.0"
     }
 }
