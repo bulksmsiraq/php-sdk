@@ -59,6 +59,7 @@ if ($check['status'] === 'success') {
 | `verifyOtp($phone, $code, $id)` | Check a code. Optional 5th argument `true` disables expiry (only if you handle it yourself) |
 | `sendSms($phone, $sender, $text)` | SMS under your registered Sender ID, any language |
 | `sendWhatsAppTemplate($phone, $sender, '(template)(param1)(param2)', $lang)` | Approved WhatsApp template (`en`/`ar`) |
+| `getBalance()` | Your balance in US dollars: `['userid' => …, 'balance' => 25.43]` (same API key) |
 
 **API address:** `https://api.bulksmsiraq.com/api/v5/` (default since v1.2.0). The previous address `gateway.standingtech.com` keeps working; pass it as the 2nd constructor argument if you need it.
 
@@ -68,10 +69,10 @@ Every method returns the decoded JSON: `['status' => 'success', ...]` or `['stat
 
 | Topic | Details |
 |---|---|
-| Code expiry | WhatsApp codes: 3 minutes (shown to the user). SMS codes: 30 minutes. Single use; locked after 5 wrong attempts. |
+| Code expiry | WhatsApp: the message tells the user 3 minutes (verify accepts up to 30). SMS: 30 minutes. Telegram: 2 minutes. Locked after 5 wrong attempts. |
 | Languages | `en`, `ar`, `ku` (Kurdish Sorani), `fa`. WhatsApp codes: English or Arabic only (Meta's limit); Kurdish and Persian text on SMS. |
 | Billing | WhatsApp: you pay only for delivered messages; if it falls back to SMS you pay the SMS price only. |
-| Limits | Per number: 2 codes / 30 s (`1907`), 5 / hour (`1906`), 10 / day (`1905`). Test numbers can be whitelisted. |
+| Limits | Per number: 2 codes / 30 s (`1907`), 10 / hour (`1906`), 15 / day (`1905`). Test numbers can be whitelisted. |
 | Errors | Full list: https://bulksmsiraq.com/docs/#errors |
 | Security | Never put the API key in a mobile app, browser code or a public repo. Restrict the key to your server IPs in the dashboard. |
 

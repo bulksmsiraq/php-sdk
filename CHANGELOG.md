@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.3.0 (2026-12-06)
+- New `getBalance()`: your balance in US dollars (`POST /api/getbalance`, same API key). Works with the default and the legacy address.
+- README: correct per-number limits (10 per hour, 15 per day), Telegram codes expire after 2 minutes, codes are not single-use.
+
 ## v1.2.0 (2026-12-06)
 - Default API address is now **https://api.bulksmsiraq.com/api/v5/**. The previous address `https://gateway.standingtech.com/api/v5/` still works (`BulkSmsIraqApiClient::LEGACY_BASE_URI`).
 

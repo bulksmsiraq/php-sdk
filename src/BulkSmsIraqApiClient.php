@@ -322,4 +322,26 @@ class BulkSmsIraqApiClient
 
         return $this->post('whatsapp/send', $body);
     }
+
+    // --- Account ---
+
+    /**
+     * Returns your current balance (in US dollars), with the same API key.
+     * Use it to warn your team before the balance runs out.
+     *
+     * Calls POST /api/getbalance (one level above the v5 base URL), so it works with BASE_URI and LEGACY_BASE_URI.
+     *
+     * @return array ['userid' => 1234, 'balance' => 25.4318] on success, or
+     *               ['status' => 'failed', 'error' => ['code' => '1103', ...]] (1103 = wrong key, 1108 = IP not allowed).
+     * @throws GuzzleException On network failure.
+     */
+    public function getBalance(): array
+    {
+        $response = $this->client->post('../getbalance', ['json' => new \stdClass()]);
+        $data = json_decode((string) $response->getBody(), true);
+        if (!is_array($data)) {
+            return ['status' => 'failed', 'error' => ['code' => null, 'message' => 'Unexpected response (HTTP ' . $response->getStatusCode() . ')']];
+        }
+        return $data;
+    }
 }
