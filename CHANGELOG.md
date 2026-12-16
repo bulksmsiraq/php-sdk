@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.4.0 (2026-12-16)
+- New `sendTemplate($recipient, $senderId, $template, $params, $lang)`: send a WhatsApp template with its values as a list. They go out as `param1`, `param2`, ... in the template's order.
+- `sendWhatsAppTemplate()` with the `(template)(param1)(param2)` string is unchanged and still supported.
+
 ## v1.3.0 (2026-12-06)
 - New `getBalance()`: your balance in US dollars (`POST /api/getbalance`, same API key). Works with the default and the legacy address.
 - README: correct per-number limits (10 per hour, 15 per day), Telegram codes expire after 2 minutes, codes are not single-use.

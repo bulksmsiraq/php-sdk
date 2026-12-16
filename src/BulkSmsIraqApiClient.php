@@ -303,6 +303,7 @@ class BulkSmsIraqApiClient
      *
      * NOTE: This API requires a pre-approved template name and parameters.
      * The message should be formatted like (template)(param1)(param2).
+     * Still supported; for new code sendTemplate() with a list of values is simpler.
      *
      * @param string $recipient The recipient's phone number.
      * @param string $senderId The sender ID.
@@ -319,6 +320,36 @@ class BulkSmsIraqApiClient
             'message' => $message,
             'lang' => $lang,
         ];
+
+        return $this->post('whatsapp/send', $body);
+    }
+
+    /**
+     * Sends a pre-approved WhatsApp template with its values as a list (recommended).
+     * The values go out as param1, param2, ... in the template's order (round brackets inside a value are sent as [ ]).
+     * Your template names and how many values each needs: portal > Templates > My templates.
+     *
+     * Example: sendTemplate('9647701234567', 'YourBrand', 'order_shipped', ['Ahmed', '578687237'], 'ar')
+     *
+     * @param string $recipient The recipient's phone number.
+     * @param string $senderId  The sender ID.
+     * @param string $template  The template name, e.g. 'order_shipped'.
+     * @param array  $params    The template values in order, e.g. ['Ahmed', '578687237'].
+     * @param string $lang      Template language: 'en' or 'ar' (must exist for the template).
+     * @return array The API response. 1215 = template not set up for this sender, 1200 = a value is missing.
+     * @throws GuzzleException
+     */
+    public function sendTemplate(string $recipient, string $senderId, string $template, array $params = [], string $lang = 'en'): array
+    {
+        $body = [
+            'recipient' => $recipient,
+            'sender_id' => $senderId,
+            'template' => $template,
+            'lang' => $lang,
+        ];
+        foreach (array_values($params) as $i => $value) {
+            $body['param' . ($i + 1)] = (string) $value;
+        }
 
         return $this->post('whatsapp/send', $body);
     }

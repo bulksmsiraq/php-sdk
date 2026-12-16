@@ -58,7 +58,8 @@ if ($check['status'] === 'success') {
 | `sendOtpWhatsAppWithoutFallback / sendOtpSmsWithoutFallback / sendOtpTelegramWithoutFallback(...)` | One channel only |
 | `verifyOtp($phone, $code, $id)` | Check a code. Optional 5th argument `true` disables expiry (only if you handle it yourself) |
 | `sendSms($phone, $sender, $text)` | SMS under your registered Sender ID, any language |
-| `sendWhatsAppTemplate($phone, $sender, '(template)(param1)(param2)', $lang)` | Approved WhatsApp template (`en`/`ar`) |
+| `sendTemplate($phone, $sender, 'order_shipped', ['Ahmed', '578687237'], $lang)` | Approved WhatsApp template (`en`/`ar`), values as a list (recommended). Template names and value counts: portal > Templates > My templates |
+| `sendWhatsAppTemplate($phone, $sender, '(template)(param1)(param2)', $lang)` | Same, older format (still supported) |
 | `getBalance()` | Your balance in US dollars: `['userid' => …, 'balance' => 25.43]` (same API key) |
 
 **API address:** `https://api.bulksmsiraq.com/api/v5/` (default since v1.2.0). The previous address `gateway.standingtech.com` keeps working; pass it as the 2nd constructor argument if you need it.
